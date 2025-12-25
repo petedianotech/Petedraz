@@ -1,1 +1,6 @@
-// Flows will be imported for their side effects in this file.
+import { config } from 'dotenv';
+config();
+
+import '@/ai/flows/check-content-for-compliance.ts';
+import '@/ai/flows/draft-content-from-outline-and-research.ts';
+import '@/ai/flows/generate-outline-from-topic.ts';
