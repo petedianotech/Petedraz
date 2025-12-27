@@ -1,6 +1,6 @@
-
 'use client';
 
+import { useState } from 'react';
 import {
   ArrowLeft,
   ChevronRight,
@@ -18,17 +18,18 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Button } from '@/components/ui/button';
 import { Switch } from '@/components/ui/switch';
-import { Badge } from '@/components/ui/badge';
 import { Card } from '@/components/ui/card';
 
 const SettingsPage = () => {
+  const [autoSave, setAutoSave] = useState(true);
+
   const settingsSections = [
     {
       title: 'AI Configuration',
       items: [
         { icon: Palette, text: 'Default Art Style', value: 'Cyberpunk' },
         { icon: CaseSensitive, text: 'Text Complexity', value: 'Creative' },
-        { icon: Save, text: 'Auto-Save Generations', isToggle: true, toggled: true },
+        { icon: Save, text: 'Auto-Save Generations', isToggle: true, toggled: autoSave, onToggle: setAutoSave },
       ],
     },
     {
@@ -62,19 +63,14 @@ const SettingsPage = () => {
 
       <main className="flex-1 flex flex-col gap-8">
         <Card className="bg-card p-4 rounded-2xl flex items-center gap-4">
-          <div className="relative">
-            <Image
-              src="https://picsum.photos/seed/peter-damiano/80/80"
-              alt="Peter Damiano"
-              width={64}
-              height={64}
-              className="rounded-full"
-              data-ai-hint="male portrait"
-            />
-            <Badge className="absolute -bottom-1 -right-1 bg-primary text-primary-foreground text-xs px-2 py-0.5 border-2 border-card">
-              PRO
-            </Badge>
-          </div>
+          <Image
+            src="https://picsum.photos/seed/peter-damiano/80/80"
+            alt="Peter Damiano"
+            width={64}
+            height={64}
+            className="rounded-full"
+            data-ai-hint="male portrait"
+          />
           <div className="flex-1">
             <h2 className="font-bold text-lg">Peter Damiano</h2>
             <p className="text-sm text-muted-foreground">peter@damiano.ai</p>
@@ -82,14 +78,10 @@ const SettingsPage = () => {
           <ChevronRight className="h-5 w-5 text-muted-foreground" />
         </Card>
 
-        <div className="grid grid-cols-2 gap-4">
+        <div className="grid grid-cols-1 gap-4">
           <Card className="bg-card p-4 rounded-2xl text-center">
-            <p className="text-3xl font-bold text-primary">450</p>
-            <p className="text-sm text-muted-foreground">Tokens Left</p>
-          </Card>
-          <Card className="bg-card p-4 rounded-2xl text-center">
-            <p className="text-3xl font-bold text-primary">12</p>
-            <p className="text-sm text-muted-foreground">Books</p>
+            <p className="text-3xl font-bold text-primary">0</p>
+            <p className="text-sm text-muted-foreground">Projects</p>
           </Card>
         </div>
 
@@ -105,7 +97,7 @@ const SettingsPage = () => {
                   <item.icon className="h-5 w-5 mr-4 text-primary" />
                   <span className="flex-1 font-medium">{item.text}</span>
                   {item.isToggle ? (
-                    <Switch checked={item.toggled} />
+                    <Switch checked={item.toggled} onCheckedChange={item.onToggle} />
                   ) : (
                     <>
                       <span className="text-muted-foreground mr-2">{item.value}</span>
@@ -128,7 +120,7 @@ const SettingsPage = () => {
       <footer className="text-center mt-8 pb-4">
         <p className="text-sm text-muted-foreground">Petedraz v1.0.4</p>
         <p className="text-xs text-muted-foreground/50">
-          Made with <span role="img" aria-label="heart">❤️</span> by TechForward
+          Your AI-powered book writing assistant.
         </p>
       </footer>
     </div>
