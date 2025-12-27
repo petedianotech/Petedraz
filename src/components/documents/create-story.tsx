@@ -10,6 +10,7 @@ import { cn } from '@/lib/utils';
 import { useRouter } from 'next/navigation';
 import { generateOutlineFromTopic } from '@/ai/flows/generate-outline-from-topic';
 import { generateTitleFromTopic } from '@/ai/flows/generate-title-from-topic';
+import { useToast } from '@/hooks/use-toast';
 
 const genres = [
   { name: 'Sci-Fi', icon: Rocket },
@@ -27,21 +28,29 @@ export function CreateStory() {
   const [isGenerating, setIsGenerating] = useState(false);
   const [isGeneratingTitle, setIsGeneratingTitle] = useState(false);
   const router = useRouter();
+  const { toast } = useToast();
 
   const handleGenerateOutline = async () => {
     setIsGenerating(true);
     try {
-      const outline = await generateOutlineFromTopic({ 
+      const result = await generateOutlineFromTopic({ 
         topic,
         pageCount: pageCount[0],
         chapterCount: chapterCount[0]
       });
-      // For now, we'll log the outline. Later we can pass it to the next page.
-      console.log(outline); 
-      router.push('/documents/new/parameters');
+      
+      // Store the outline and topic in localStorage to pass to the next page
+      localStorage.setItem('bookTopic', topic);
+      localStorage.setItem('bookOutline', result.outline);
+      
+      router.push('/documents/new/outline');
     } catch (error) {
       console.error("Failed to generate outline:", error);
-      // Handle error state in UI
+      toast({
+        variant: "destructive",
+        title: "Error Generating Outline",
+        description: "There was a problem creating the book outline. Please try again.",
+      });
     } finally {
       setIsGenerating(false);
     }
@@ -56,7 +65,11 @@ export function CreateStory() {
       }
     } catch (error) {
       console.error("Failed to generate title:", error);
-      // Handle error state in UI, e.g., show a toast notification
+       toast({
+        variant: "destructive",
+        title: "Error Generating Title",
+        description: "Could not generate a title. Please try again.",
+      });
     } finally {
       setIsGeneratingTitle(false);
     }
@@ -157,6 +170,7 @@ export function CreateStory() {
               <Slider 
                 value={chapterCount} 
                 onValueChange={setChapterCount}
+                min={1}
                 max={20} 
                 step={1} 
               />
