@@ -1,13 +1,14 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import { X, Sparkles, Rocket, Book, Search, SlidersHorizontal, Wand } from 'lucide-react';
+import { X, Sparkles, Rocket, Book, Search, SlidersHorizontal, Wand, FileText, BookOpen } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Slider } from '@/components/ui/slider';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { cn } from '@/lib/utils';
 import { useRouter } from 'next/navigation';
+import { generateOutlineFromTopic } from '@/ai/flows/generate-outline-from-topic';
 
 const genres = [
   { name: 'Sci-Fi', icon: Rocket },
@@ -18,12 +19,26 @@ const genres = [
 ];
 
 export function CreateStory() {
-  const [prompt, setPrompt] = useState('');
+  const [topic, setTopic] = useState('');
   const [selectedGenre, setSelectedGenre] = useState('Sci-Fi');
+  const [pageCount, setPageCount] = useState([25]);
+  const [chapterCount, setChapterCount] = useState([10]);
+  const [isGenerating, setIsGenerating] = useState(false);
   const router = useRouter();
 
-  const handleGenerate = () => {
-    router.push('/documents/new/parameters');
+  const handleGenerate = async () => {
+    setIsGenerating(true);
+    try {
+      const outline = await generateOutlineFromTopic({ topic });
+      // For now, we'll log the outline. Later we can pass it to the next page.
+      console.log(outline); 
+      router.push('/documents/new/parameters');
+    } catch (error) {
+      console.error("Failed to generate outline:", error);
+      // Handle error state in UI
+    } finally {
+      setIsGenerating(false);
+    }
   };
 
   return (
@@ -41,21 +56,21 @@ export function CreateStory() {
       <main className="flex-1 overflow-y-auto p-6 space-y-8">
         <section>
           <div className="flex justify-between items-center mb-4">
-            <h2 className="text-2xl font-bold">The Spark</h2>
+            <h2 className="text-2xl font-bold">Book Title</h2>
             <Button variant="outline" size="sm" className="bg-primary/10 border-primary/30 text-primary hover:bg-primary/20 hover:text-primary">
               <Sparkles className="mr-2 h-4 w-4" />
-              Inspire Me
+              Generate Title
             </Button>
           </div>
           <div className="relative">
             <Textarea
-              placeholder="Once upon a time in a cyberpunk Tokyo, a detective with a memory implant discovered..."
-              value={prompt}
-              onChange={(e) => setPrompt(e.target.value)}
-              maxLength={500}
-              className="bg-card border-border rounded-lg p-4 h-32 resize-none"
+              placeholder="e.g., 'The Last Starlight'"
+              value={topic}
+              onChange={(e) => setTopic(e.target.value)}
+              maxLength={150}
+              className="bg-card border-border rounded-lg p-4 h-24 resize-none"
             />
-            <p className="text-xs text-muted-foreground text-right mt-2">{prompt.length}/500 characters</p>
+            <p className="text-xs text-muted-foreground text-right mt-2">{topic.length}/150 characters</p>
           </div>
         </section>
 
@@ -82,25 +97,39 @@ export function CreateStory() {
 
         <section>
           <div className="flex justify-between items-center mb-4">
-            <h2 className="text-2xl font-bold">Tone & Style</h2>
-            <Button variant="link" className="text-muted-foreground">Reset</Button>
+            <h2 className="text-2xl font-bold">Book Size</h2>
           </div>
-          <div className="space-y-6">
+          <div className="space-y-6 bg-card rounded-xl p-4">
             <div className="space-y-3">
               <div className="flex justify-between text-sm font-medium">
-                <span>Simple</span>
-                <span>Complexity</span>
-                <span>Intricate</span>
+                <div className='flex items-center gap-2'>
+                    <FileText className='w-4 h-4' />
+                    <span>Page Count</span>
+                </div>
+                <span className='font-bold text-primary'>{pageCount[0]} pages</span>
               </div>
-              <Slider defaultValue={[40]} max={100} step={1} />
+              <Slider 
+                value={pageCount} 
+                onValueChange={setPageCount}
+                min={15}
+                max={50} 
+                step={1} 
+              />
             </div>
             <div className="space-y-3">
               <div className="flex justify-between text-sm font-medium">
-                <span>Lighthearted</span>
-                <span>Mood</span>
-                <span>Dark</span>
+                <div className='flex items-center gap-2'>
+                    <BookOpen className='w-4 h-4' />
+                    <span>Chapter Count</span>
+                </div>
+                <span className='font-bold text-primary'>{chapterCount[0]} chapters</span>
               </div>
-              <Slider defaultValue={[60]} max={100} step={1} />
+              <Slider 
+                value={chapterCount} 
+                onValueChange={setChapterCount}
+                max={20} 
+                step={1} 
+              />
             </div>
           </div>
         </section>
@@ -115,7 +144,7 @@ export function CreateStory() {
                         </div>
                     </AccordionTrigger>
                     <AccordionContent className="bg-card rounded-b-lg p-4 space-y-4">
-                        <p className="text-muted-foreground">Advanced settings coming soon!</p>
+                        <p className="text-muted-foreground">Advanced settings for tone and style are coming soon!</p>
                     </AccordionContent>
                 </AccordionItem>
             </Accordion>
@@ -124,9 +153,18 @@ export function CreateStory() {
       </main>
 
       <footer className="p-4 border-t border-border">
-        <Button onClick={handleGenerate} size="lg" className="w-full h-14 text-lg bg-primary hover:bg-primary/90">
-          <Wand className="mr-2 h-5 w-5" />
-          Generate Magic
+        <Button onClick={handleGenerate} size="lg" className="w-full h-14 text-lg bg-primary hover:bg-primary/90" disabled={isGenerating}>
+          {isGenerating ? (
+            <>
+              <Sparkles className="mr-2 h-5 w-5 animate-spin" />
+              Generating...
+            </>
+          ) : (
+            <>
+              <Wand className="mr-2 h-5 w-5" />
+              Generate Outline
+            </>
+          )}
         </Button>
       </footer>
     </div>
