@@ -1,12 +1,13 @@
 'use client';
 import { useState } from 'react';
 import Link from 'next/link';
-import { X, Sparkles, Rocket, Book, Search, SlidersHorizontal } from 'lucide-react';
+import { X, Sparkles, Rocket, Book, Search, SlidersHorizontal, Wand } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Textarea } from '@/components/ui/textarea';
 import { Slider } from '@/components/ui/slider';
 import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/components/ui/accordion';
 import { cn } from '@/lib/utils';
+import { useRouter } from 'next/navigation';
 
 const genres = [
   { name: 'Sci-Fi', icon: Rocket },
@@ -19,6 +20,11 @@ const genres = [
 export function CreateStory() {
   const [prompt, setPrompt] = useState('');
   const [selectedGenre, setSelectedGenre] = useState('Sci-Fi');
+  const router = useRouter();
+
+  const handleGenerate = () => {
+    router.push('/documents/new/parameters');
+  };
 
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
@@ -118,8 +124,8 @@ export function CreateStory() {
       </main>
 
       <footer className="p-4 border-t border-border">
-        <Button size="lg" className="w-full h-14 text-lg bg-primary hover:bg-primary/90">
-          <Sparkles className="mr-2 h-5 w-5" />
+        <Button onClick={handleGenerate} size="lg" className="w-full h-14 text-lg bg-primary hover:bg-primary/90">
+          <Wand className="mr-2 h-5 w-5" />
           Generate Magic
         </Button>
       </footer>
