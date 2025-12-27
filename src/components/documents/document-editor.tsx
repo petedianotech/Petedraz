@@ -13,6 +13,7 @@ import {
   ArrowLeft,
 } from 'lucide-react';
 import Link from 'next/link';
+import { useRouter } from 'next/navigation';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -22,12 +23,6 @@ import { Textarea } from '@/components/ui/textarea';
 import { useToast } from '@/hooks/use-toast';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from '@/components/ui/tabs';
 import { Progress } from '@/components/ui/progress';
-import {
-  DropdownMenu,
-  DropdownMenuContent,
-  DropdownMenuItem,
-  DropdownMenuTrigger,
-} from '@/components/ui/dropdown-menu';
 
 import { generateOutlineFromTopic } from '@/ai/flows/generate-outline-from-topic';
 import { draftContentFromOutlineAndResearch } from '@/ai/flows/draft-content-from-outline-and-research';
@@ -35,6 +30,7 @@ import { checkContentForCompliance } from '@/ai/flows/check-content-for-complian
 
 export function DocumentEditor({ documentId }: { documentId: string }) {
   const { toast } = useToast();
+  const router = useRouter();
   const [isOutlineLoading, startOutlineTransition] = useTransition();
   const [isDraftingLoading, startDraftingTransition] = useTransition();
   const [isComplianceLoading, startComplianceTransition] = useTransition();
@@ -135,18 +131,9 @@ export function DocumentEditor({ documentId }: { documentId: string }) {
           <Button variant="outline" size="sm">
             Save Draft
           </Button>
-          <DropdownMenu>
-            <DropdownMenuTrigger asChild>
-              <Button size="sm" variant="secondary">
-                Export <FileDown className="ml-2 h-4 w-4" />
-              </Button>
-            </DropdownMenuTrigger>
-            <DropdownMenuContent align="end">
-              <DropdownMenuItem>PDF</DropdownMenuItem>
-              <DropdownMenuItem>EPUB</DropdownMenuItem>
-              <DropdownMenuItem>DOCX</DropdownMenuItem>
-            </DropdownMenuContent>
-          </DropdownMenu>
+          <Button size="sm" variant="secondary" onClick={() => router.push(`/documents/${documentId}/export`)}>
+            Export <FileDown className="ml-2 h-4 w-4" />
+          </Button>
         </div>
       </div>
 
