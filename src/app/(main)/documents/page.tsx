@@ -20,10 +20,10 @@ import { Badge } from "@/components/ui/badge";
 import type { Document } from "@/lib/types";
 
 const documents: Document[] = [
-  { id: "doc-1", name: "The Martian Colony", status: "Generating", version: "0.1", lastModified: "2023-10-25", author: "Alex" },
-  { id: "doc-2", name: "Recipes of the Future", status: "Draft", version: "1.0", lastModified: "2023-10-25", author: "Alex" },
-  { id: "doc-3", name: "Bedtime Stories", status: "Published", version: "1.0", lastModified: "2023-10-24", author: "Alex" },
-  { id: "doc-4", name: "The Ethics of AI", status: "Draft", version: "0.5", lastModified: "2023-10-20", author: "Alex" },
+  { id: "doc-1", name: "The Martian Colony", status: "Generating", version: "0.1", lastModified: "2023-10-25", author: "Peter Damiano" },
+  { id: "doc-2", name: "Recipes of the Future", status: "Draft", version: "1.0", lastModified: "2023-10-25", author: "Peter Damiano" },
+  { id: "doc-3", name: "Bedtime Stories", status: "Published", version: "1.0", lastModified: "2023-10-24", author: "Peter Damiano" },
+  { id: "doc-4", name: "The Ethics of AI", status: "Draft", version: "0.5", lastModified: "2023-10-20", author: "Peter Damiano" },
 ];
 
 const statusVariant: { [key in Document['status']]: "default" | "secondary" | "outline" | "destructive" } = {

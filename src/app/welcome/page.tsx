@@ -19,7 +19,7 @@ export default function WelcomePage() {
         <div className="flex items-center gap-2">
           <BookOpen className="w-6 h-6 text-primary" />
           <h1 className="text-xl font-bold tracking-tight">
-            NOVELLY
+            PETEDRAZ
           </h1>
         </div>
         <Link href="/dashboard" className="text-sm text-muted-foreground hover:text-foreground">

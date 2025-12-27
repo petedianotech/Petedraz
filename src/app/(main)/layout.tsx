@@ -1,6 +1,6 @@
 'use client';
 import Link from 'next/link';
-import { Home, Compass, Users, Settings, BookPlus } from 'lucide-react';
+import { Home, Compass, Settings, BookPlus } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 import { usePathname } from 'next/navigation';
@@ -14,7 +14,6 @@ export default function MainLayout({
   const navItems = [
     { href: '/dashboard', icon: Home, label: 'Home' },
     { href: '/templates', icon: Compass, label: 'Templates' },
-    { href: '#', icon: Users, label: 'Community' },
     { href: '/settings', icon: Settings, label: 'Settings' },
   ];
 

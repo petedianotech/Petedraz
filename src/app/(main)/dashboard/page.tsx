@@ -59,12 +59,12 @@ export default function DashboardPage() {
       <header className="flex items-center justify-between">
         <div className="flex items-center gap-4">
           <Avatar className="h-10 w-10 border-2 border-green-500 p-0.5">
-            <AvatarImage src="https://picsum.photos/seed/alex/40/40" alt="Alex" />
-            <AvatarFallback>A</AvatarFallback>
+            <AvatarImage src="https://picsum.photos/seed/peter/40/40" alt="Peter Damiano" />
+            <AvatarFallback>P</AvatarFallback>
           </Avatar>
           <div>
             <p className="text-sm text-muted-foreground">Welcome back,</p>
-            <h1 className="text-xl font-bold">Alex</h1>
+            <h1 className="text-xl font-bold">Peter Damiano</h1>
           </div>
         </div>
         <Button variant="ghost" size="icon" className="rounded-full">

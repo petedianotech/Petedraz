@@ -64,8 +64,8 @@ const SettingsPage = () => {
         <Card className="bg-card p-4 rounded-2xl flex items-center gap-4">
           <div className="relative">
             <Image
-              src="https://picsum.photos/seed/alex-writerman/80/80"
-              alt="Alex Writerman"
+              src="https://picsum.photos/seed/peter-damiano/80/80"
+              alt="Peter Damiano"
               width={64}
               height={64}
               className="rounded-full"
@@ -76,8 +76,8 @@ const SettingsPage = () => {
             </Badge>
           </div>
           <div className="flex-1">
-            <h2 className="font-bold text-lg">Alex Writerman</h2>
-            <p className="text-sm text-muted-foreground">alex@writerman.ai</p>
+            <h2 className="font-bold text-lg">Peter Damiano</h2>
+            <p className="text-sm text-muted-foreground">peter@damiano.ai</p>
           </div>
           <ChevronRight className="h-5 w-5 text-muted-foreground" />
         </Card>
@@ -126,7 +126,7 @@ const SettingsPage = () => {
       </main>
 
       <footer className="text-center mt-8 pb-4">
-        <p className="text-sm text-muted-foreground">AI Book Maker v1.0.4</p>
+        <p className="text-sm text-muted-foreground">Petedraz v1.0.4</p>
         <p className="text-xs text-muted-foreground/50">
           Made with <span role="img" aria-label="heart">❤️</span> by TechForward
         </p>
