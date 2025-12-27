@@ -1,6 +1,6 @@
 'use client';
 
-import { ArrowLeft, Search, Plus, Star, Sparkles } from 'lucide-react';
+import { ArrowLeft, Search, Plus, Star } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -11,40 +11,40 @@ const templates = [
     title: 'Cyberpunk City',
     category: 'Sci-Fi',
     uses: '2.4k uses',
-    isPro: true,
-    imageUrl: 'https://picsum.photos/seed/cyberpunk/400/500',
-    imageHint: 'cyberpunk city skyline',
+    isPro: false,
+    imageUrl: 'https://picsum.photos/seed/cyberpunk-future/400/500',
+    imageHint: 'cyberpunk city',
   },
   {
     title: 'Fairytale Classic',
     category: 'Fantasy',
-    uses: 'Free',
+    uses: '1.8k uses',
     isPro: false,
-    imageUrl: 'https://picsum.photos/seed/fairytale/400/500',
-    imageHint: 'enchanted forest tree',
+    imageUrl: 'https://picsum.photos/seed/fairytale-kingdom/400/500',
+    imageHint: 'enchanted forest',
   },
   {
     title: 'Modern Memoir',
     category: 'Non-Fiction',
     uses: 'Free',
     isPro: false,
-    imageUrl: 'https://picsum.photos/seed/memoir/400/500',
-    imageHint: 'open book abstract',
+    imageUrl: 'https://picsum.photos/seed/modern-memoir/400/500',
+    imageHint: 'open book',
   },
   {
     title: 'Dark Mystery',
     category: 'Thriller',
     uses: '850 uses',
-    isPro: true,
-    imageUrl: 'https://picsum.photos/seed/mystery/400/500',
-    imageHint: 'person in foggy forest',
+    isPro: false,
+    imageUrl: 'https://picsum.photos/seed/dark-mystery/400/500',
+    imageHint: 'foggy forest',
   },
   {
     title: 'Space Opera',
     category: 'Sci-Fi',
     uses: '3.1k uses',
-    isPro: true,
-    imageUrl: 'https://picsum.photos/seed/space/400/500',
+    isPro: false,
+    imageUrl: 'https://picsum.photos/seed/space-opera/400/500',
     imageHint: 'galaxy nebula',
   },
   {
@@ -52,16 +52,48 @@ const templates = [
     category: 'Graphic Novel',
     uses: 'Free',
     isPro: false,
-    imageUrl: 'https://picsum.photos/seed/comic/400/500',
-    imageHint: 'comic book texture',
+    imageUrl: 'https://picsum.photos/seed/comic-style/400/500',
+    imageHint: 'comic texture',
+  },
+  {
+    title: 'Historical Epic',
+    category: 'History',
+    uses: '1.2k uses',
+    isPro: false,
+    imageUrl: 'https://picsum.photos/seed/historical-epic/400/500',
+    imageHint: 'ancient battle',
+  },
+  {
+    title: 'Cozy Romance',
+    category: 'Romance',
+    uses: '2.9k uses',
+    isPro: false,
+    imageUrl: 'https://picsum.photos/seed/cozy-romance/400/500',
+    imageHint: 'couple cafe',
+  },
+  {
+    title: 'Apocalyptic Survival',
+    category: 'Sci-Fi',
+    uses: '980 uses',
+    isPro: false,
+    imageUrl: 'https://picsum.photos/seed/apocalyptic-world/400/500',
+    imageHint: 'ruined city',
+  },
+  {
+    title: 'High-Fantasy Quest',
+    category: 'Fantasy',
+    uses: '4.2k uses',
+    isPro: false,
+    imageUrl: 'https://picsum.photos/seed/fantasy-quest/400/500',
+    imageHint: 'dragon mountain',
   },
 ];
 
-const filters = ['Trending', 'Fantasy', 'Sci-Fi', 'Romance'];
+const filters = ['Trending', 'Fantasy', 'Sci-Fi', 'Romance', 'History'];
 
 export default function TemplatesPage() {
   return (
-    <div className="flex flex-col min-h-screen bg-background text-foreground p-4 md:p-6 relative">
+    <div className="flex flex-col min-h-screen bg-background text-foreground p-4 md:p-6">
       <header className="flex items-center justify-between mb-6">
         <Link href="/dashboard" passHref>
           <Button variant="ghost" size="icon">
@@ -80,9 +112,11 @@ export default function TemplatesPage() {
           <p className="text-muted-foreground mt-1">
             Select a style for your AI story or start from scratch.
           </p>
-          <Button variant="secondary" className="w-full mt-4 h-12 bg-card border border-border justify-start text-base">
-            <Plus className="h-5 w-5 mr-3" />
-            Start Blank Project
+          <Button asChild variant="secondary" className="w-full mt-4 h-12 bg-card border border-border justify-start text-base">
+            <Link href="/documents/new">
+              <Plus className="h-5 w-5 mr-3" />
+              Start Blank Project
+            </Link>
           </Button>
         </section>
 
@@ -128,10 +162,6 @@ export default function TemplatesPage() {
           </div>
         </section>
       </main>
-      
-      <Button size="icon" className="fixed bottom-24 right-6 z-10 rounded-full h-16 w-16 bg-primary shadow-lg shadow-primary/40">
-        <Sparkles className="h-8 w-8" />
-      </Button>
     </div>
   );
 }
