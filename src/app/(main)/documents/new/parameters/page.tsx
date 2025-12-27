@@ -1,6 +1,7 @@
 'use client';
 
-import { ArrowLeft, Plus, Sparkles, Wand, Lightbulb, Edit, Dices } from 'lucide-react';
+import { useState } from 'react';
+import { ArrowLeft, Plus, Sparkles, Wand, Lightbulb, Edit, Dices, X } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
@@ -17,7 +18,7 @@ import {
 import { Badge } from '@/components/ui/badge';
 import { Tabs, TabsContent, TabsList, TabsTrigger } from "@/components/ui/tabs"
 
-const characters = [
+const initialCharacters = [
   {
     name: 'Aria Vance',
     role: 'Protagonist',
@@ -33,6 +34,13 @@ const characters = [
 ];
 
 const StoryParametersPage = () => {
+  const [characters, setCharacters] = useState(initialCharacters);
+  const [traits, setTraits] = useState(['Brave', 'Loyal']);
+  
+  const removeTrait = (traitToRemove: string) => {
+    setTraits(traits.filter(trait => trait !== traitToRemove));
+  };
+  
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground p-4 md:p-6">
       <header className="flex items-center justify-between mb-6">
@@ -132,7 +140,7 @@ const StoryParametersPage = () => {
                          <Select defaultValue='hero'>
                             <SelectTrigger className="w-full bg-background h-12 mt-1">
                                 <SelectValue placeholder="Select archetype" />
-                            </SelectTrigger>
+                            </Trigger>
                             <SelectContent>
                                 <SelectItem value="hero">The Hero</SelectItem>
                                 <SelectItem value="mentor">The Mentor</SelectItem>
@@ -144,8 +152,14 @@ const StoryParametersPage = () => {
                   <div>
                     <label className="text-xs font-semibold text-muted-foreground">PERSONALITY TRAITS</label>
                     <div className="flex flex-wrap gap-2 mt-2">
-                        <Badge variant="outline" className="bg-primary/20 border-primary/50 text-primary py-1 px-3">Brave <X className="h-3 w-3 ml-1.5" /></Badge>
-                        <Badge variant="outline" className="bg-primary/20 border-primary/50 text-primary py-1 px-3">Loyal <X className="h-3 w-3 ml-1.5" /></Badge>
+                        {traits.map(trait => (
+                          <Badge key={trait} variant="outline" className="bg-primary/20 border-primary/50 text-primary py-1 px-3">
+                            {trait} 
+                            <button onClick={() => removeTrait(trait)} className='ml-1.5'>
+                              <X className="h-3 w-3" />
+                            </button>
+                          </Badge>
+                        ))}
                         <Button variant="outline" size="sm" className="border-dashed border-primary/50 text-primary">
                             <Plus className="h-4 w-4 mr-1"/> Add Trait
                         </Button>

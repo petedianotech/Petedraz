@@ -19,19 +19,14 @@ import {
 import { Badge } from "@/components/ui/badge";
 import type { Document } from "@/lib/types";
 
-const documents: Document[] = [
-  { id: "doc-1", name: "The Martian Colony", status: "Generating", version: "0.1", lastModified: "2023-10-25", author: "Peter Damiano" },
-  { id: "doc-2", name: "Recipes of the Future", status: "Draft", version: "1.0", lastModified: "2023-10-25", author: "Peter Damiano" },
-  { id: "doc-3", name: "Bedtime Stories", status: "Published", version: "1.0", lastModified: "2023-10-24", author: "Peter Damiano" },
-  { id: "doc-4", name: "The Ethics of AI", status: "Draft", version: "0.5", lastModified: "2023-10-20", author: "Peter Damiano" },
-];
+const documents: Document[] = [];
 
 const statusVariant: { [key in Document['status']]: "default" | "secondary" | "outline" | "destructive" } = {
   'Published': 'default',
   'Generating': 'secondary',
   'Draft': 'outline',
   'Archived': 'destructive',
-  'Approved': 'default', // Added missing statuses
+  'Approved': 'default', 
   'In Review': 'secondary',
 }
 
@@ -54,34 +49,47 @@ export default function DocumentsPage() {
           <CardDescription>Manage, edit, and track the status of all your books.</CardDescription>
         </CardHeader>
         <CardContent>
-          <Table>
-            <TableHeader>
-              <TableRow>
-                <TableHead>Name</TableHead>
-                <TableHead>Status</TableHead>
-                <TableHead>Version</TableHead>
-                <TableHead>Last Modified</TableHead>
-                <TableHead>Author</TableHead>
-              </TableRow>
-            </TableHeader>
-            <TableBody>
-              {documents.map((doc) => (
-                <TableRow key={doc.id}>
-                  <TableCell className="font-medium">
-                    <Link href={`/documents/${doc.id}`} className="hover:underline">
-                      {doc.name}
-                    </Link>
-                  </TableCell>
-                  <TableCell>
-                    <Badge variant={statusVariant[doc.status]}>{doc.status}</Badge>
-                  </TableCell>
-                  <TableCell>{doc.version}</TableCell>
-                  <TableCell>{doc.lastModified}</TableCell>
-                  <TableCell>{doc.author}</TableCell>
+          {documents.length > 0 ? (
+            <Table>
+              <TableHeader>
+                <TableRow>
+                  <TableHead>Name</TableHead>
+                  <TableHead>Status</TableHead>
+                  <TableHead>Version</TableHead>
+                  <TableHead>Last Modified</TableHead>
+                  <TableHead>Author</TableHead>
                 </TableRow>
-              ))}
-            </TableBody>
-          </Table>
+              </TableHeader>
+              <TableBody>
+                {documents.map((doc) => (
+                  <TableRow key={doc.id}>
+                    <TableCell className="font-medium">
+                      <Link href={`/documents/${doc.id}`} className="hover:underline">
+                        {doc.name}
+                      </Link>
+                    </TableCell>
+                    <TableCell>
+                      <Badge variant={statusVariant[doc.status]}>{doc.status}</Badge>
+                    </TableCell>
+                    <TableCell>{doc.version}</TableCell>
+                    <TableCell>{doc.lastModified}</TableCell>
+                    <TableCell>{doc.author}</TableCell>
+                  </TableRow>
+                ))}
+              </TableBody>
+            </Table>
+          ) : (
+            <div className="text-center py-12">
+              <h3 className="text-lg font-semibold">No Books Found</h3>
+              <p className="text-muted-foreground mt-2 mb-4">Get started by creating a new book.</p>
+              <Button asChild>
+                <Link href="/documents/new">
+                  <PlusCircle className="h-4 w-4 mr-2" />
+                  Create New Book
+                </Link>
+              </Button>
+            </div>
+          )}
         </CardContent>
       </Card>
     </div>
