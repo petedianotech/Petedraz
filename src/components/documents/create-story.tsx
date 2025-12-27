@@ -9,6 +9,7 @@ import { Accordion, AccordionContent, AccordionItem, AccordionTrigger } from '@/
 import { cn } from '@/lib/utils';
 import { useRouter } from 'next/navigation';
 import { generateOutlineFromTopic } from '@/ai/flows/generate-outline-from-topic';
+import { generateTitleFromTopic } from '@/ai/flows/generate-title-from-topic';
 
 const genres = [
   { name: 'Sci-Fi', icon: Rocket },
@@ -24,12 +25,17 @@ export function CreateStory() {
   const [pageCount, setPageCount] = useState([25]);
   const [chapterCount, setChapterCount] = useState([10]);
   const [isGenerating, setIsGenerating] = useState(false);
+  const [isGeneratingTitle, setIsGeneratingTitle] = useState(false);
   const router = useRouter();
 
-  const handleGenerate = async () => {
+  const handleGenerateOutline = async () => {
     setIsGenerating(true);
     try {
-      const outline = await generateOutlineFromTopic({ topic });
+      const outline = await generateOutlineFromTopic({ 
+        topic,
+        pageCount: pageCount[0],
+        chapterCount: chapterCount[0]
+      });
       // For now, we'll log the outline. Later we can pass it to the next page.
       console.log(outline); 
       router.push('/documents/new/parameters');
@@ -38,6 +44,21 @@ export function CreateStory() {
       // Handle error state in UI
     } finally {
       setIsGenerating(false);
+    }
+  };
+  
+  const handleGenerateTitle = async () => {
+    setIsGeneratingTitle(true);
+    try {
+      const result = await generateTitleFromTopic({ topic, genre: selectedGenre });
+      if (result.title) {
+        setTopic(result.title);
+      }
+    } catch (error) {
+      console.error("Failed to generate title:", error);
+      // Handle error state in UI, e.g., show a toast notification
+    } finally {
+      setIsGeneratingTitle(false);
     }
   };
 
@@ -57,14 +78,23 @@ export function CreateStory() {
         <section>
           <div className="flex justify-between items-center mb-4">
             <h2 className="text-2xl font-bold">Book Title</h2>
-            <Button variant="outline" size="sm" className="bg-primary/10 border-primary/30 text-primary hover:bg-primary/20 hover:text-primary">
-              <Sparkles className="mr-2 h-4 w-4" />
-              Generate Title
+            <Button variant="outline" size="sm" onClick={handleGenerateTitle} disabled={isGeneratingTitle} className="bg-primary/10 border-primary/30 text-primary hover:bg-primary/20 hover:text-primary">
+              {isGeneratingTitle ? (
+                <>
+                  <Sparkles className="mr-2 h-4 w-4 animate-spin" />
+                  Generating...
+                </>
+              ) : (
+                <>
+                  <Sparkles className="mr-2 h-4 w-4" />
+                  Generate Title
+                </>
+              )}
             </Button>
           </div>
           <div className="relative">
             <Textarea
-              placeholder="e.g., 'The Last Starlight'"
+              placeholder="e.g., 'The Last Starlight' or a brief idea"
               value={topic}
               onChange={(e) => setTopic(e.target.value)}
               maxLength={150}
@@ -153,7 +183,7 @@ export function CreateStory() {
       </main>
 
       <footer className="p-4 border-t border-border">
-        <Button onClick={handleGenerate} size="lg" className="w-full h-14 text-lg bg-primary hover:bg-primary/90" disabled={isGenerating}>
+        <Button onClick={handleGenerateOutline} size="lg" className="w-full h-14 text-lg bg-primary hover:bg-primary/90" disabled={isGenerating || !topic}>
           {isGenerating ? (
             <>
               <Sparkles className="mr-2 h-5 w-5 animate-spin" />
