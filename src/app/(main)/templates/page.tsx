@@ -1,3 +1,4 @@
+
 'use client';
 
 import { ArrowLeft, Search, Plus, Star } from 'lucide-react';
@@ -8,86 +9,87 @@ import { Badge } from '@/components/ui/badge';
 
 const templates = [
   {
-    title: 'Cyberpunk City',
+    title: 'Galactic Frontier',
     category: 'Sci-Fi',
-    uses: '2.4k uses',
+    uses: '0 uses',
     isPro: false,
-    imageUrl: 'https://picsum.photos/seed/cyberpunk-future/400/500',
-    imageHint: 'cyberpunk city',
+    imageUrl: 'https://picsum.photos/seed/galactic-frontier/400/500',
+    imageHint: 'space exploration planet',
   },
   {
-    title: 'Fairytale Classic',
+    title: 'Whispering Woods',
     category: 'Fantasy',
-    uses: '1.8k uses',
+    uses: '0 uses',
     isPro: false,
-    imageUrl: 'https://picsum.photos/seed/fairytale-kingdom/400/500',
-    imageHint: 'enchanted forest',
+    imageUrl: 'https://picsum.photos/seed/whispering-woods/400/500',
+    imageHint: 'mystical forest magic',
   },
   {
-    title: 'Modern Memoir',
-    category: 'Non-Fiction',
-    uses: 'Free',
-    isPro: false,
-    imageUrl: 'https://picsum.photos/seed/modern-memoir/400/500',
-    imageHint: 'open book',
-  },
-  {
-    title: 'Dark Mystery',
-    category: 'Thriller',
-    uses: '850 uses',
-    isPro: false,
-    imageUrl: 'https://picsum.photos/seed/dark-mystery/400/500',
-    imageHint: 'foggy forest',
-  },
-  {
-    title: 'Space Opera',
+    title: 'Neon Noir',
     category: 'Sci-Fi',
-    uses: '3.1k uses',
+    uses: '0 uses',
     isPro: false,
-    imageUrl: 'https://picsum.photos/seed/space-opera/400/500',
-    imageHint: 'galaxy nebula',
+    imageUrl: 'https://picsum.photos/seed/neon-noir/400/500',
+    imageHint: 'cyberpunk detective rain',
   },
   {
-    title: 'Comic Book',
-    category: 'Graphic Novel',
-    uses: 'Free',
+    title: 'Kingdoms of Ash',
+    category: 'Fantasy',
+    uses: '0 uses',
     isPro: false,
-    imageUrl: 'https://picsum.photos/seed/comic-style/400/500',
-    imageHint: 'comic texture',
+    imageUrl: 'https://picsum.photos/seed/kingdoms-of-ash/400/500',
+    imageHint: 'dark fantasy castle',
   },
   {
-    title: 'Historical Epic',
-    category: 'History',
-    uses: '1.2k uses',
-    isPro: false,
-    imageUrl: 'https://picsum.photos/seed/historical-epic/400/500',
-    imageHint: 'ancient battle',
-  },
-  {
-    title: 'Cozy Romance',
+    title: 'Love in Lanterns',
     category: 'Romance',
-    uses: '2.9k uses',
+    uses: '0 uses',
     isPro: false,
-    imageUrl: 'https://picsum.photos/seed/cozy-romance/400/500',
-    imageHint: 'couple cafe',
+    imageUrl: 'https://picsum.photos/seed/love-in-lanterns/400/500',
+    imageHint: 'romantic couple lights',
   },
   {
-    title: 'Apocalyptic Survival',
-    category: 'Sci-Fi',
-    uses: '980 uses',
+    title: 'Starlit Serenade',
+    category: 'Romance',
+    uses: '0 uses',
     isPro: false,
-    imageUrl: 'https://picsum.photos/seed/apocalyptic-world/400/500',
-    imageHint: 'ruined city',
+    imageUrl: 'https://picsum.photos/seed/starlit-serenade/400/500',
+    imageHint: 'couple stars night',
   },
   {
-    title: 'High-Fantasy Quest',
-    category: 'Fantasy',
-    uses: '4.2k uses',
+    title: 'The Crimson Crown',
+    category: 'History',
+    uses: '0 uses',
     isPro: false,
-    imageUrl: 'https://picsum.photos/seed/fantasy-quest/400/500',
-    imageHint: 'dragon mountain',
+    imageUrl: 'https://picsum.photos/seed/crimson-crown/400/500',
+    imageHint: 'royal court intrigue',
+  },
+  {
+    title: 'Echoes of the Empire',
+    category: 'History',
+    uses: '0 uses',
+    isPro: false,
+    imageUrl: 'https://picsum.photos/seed/echoes-empire/400/500',
+    imageHint: 'ancient ruins coliseum',
+  },
+  {
+    title: 'Arcane Ascendants',
+    category: 'Trending',
+    uses: '0 uses',
+    isPro: false,
+    imageUrl: 'https://picsum.photos/seed/arcane-ascendants/400/500',
+    imageHint: 'sorcerers magic duel',
+  },
+  {
+    title: 'Solar Punk Saga',
+    category: 'Trending',
+    uses: '0 uses',
+    isPro: false,
+    imageUrl: 'https://picsum.photos/seed/solar-punk-saga/400/500',
+    imageHint: 'futuristic city nature',
   },
 ];
+
 
 const filters = ['Trending', 'Fantasy', 'Sci-Fi', 'Romance', 'History'];
 
@@ -154,7 +156,7 @@ export default function TemplatesPage() {
                 <div>
                   <h3 className="font-bold">{template.title}</h3>
                   <p className="text-sm text-muted-foreground">
-                    {template.category} • {template.uses}
+                    {template.uses}
                   </p>
                 </div>
               </Link>
