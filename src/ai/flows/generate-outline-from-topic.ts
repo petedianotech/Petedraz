@@ -52,7 +52,7 @@ const generateOutlineFromTopicFlow = ai.defineFlow(
   {
     name: 'generateOutlineFromTopicFlow',
     inputSchema: GenerateOutlineFromTopicInputSchema,
-    outputSchema: GenerateOutlineFromToxxpicOutputSchema,
+    outputSchema: GenerateOutlineFromTopicOutputSchema,
   },
   async input => {
     const {output} = await prompt(input);
