@@ -20,37 +20,38 @@ import { Badge } from "@/components/ui/badge";
 import type { Document } from "@/lib/types";
 
 const documents: Document[] = [
-  { id: "doc-1", name: "Brand Style Guide", status: "Approved", version: "2.1", lastModified: "2023-10-18", author: "Olivia Martin" },
-  { id: "doc-2", name: "API Documentation", status: "In Review", version: "1.0", lastModified: "2023-10-20", author: "Jackson Lee" },
-  { id: "doc-3", name: "Mobile App UI Kit", status: "Draft", version: "0.3", lastModified: "2023-10-22", author: "Isabella Nguyen" },
-  { id: "doc-4", name: "Security Protocols", status: "In Review", version: "1.5", lastModified: "2023-10-21", author: "William Kim" },
-  { id: "doc-5", name: "Onboarding Manual", status: "Archived", version: "3.0", lastModified: "2022-05-10", author: "Sophia Rodriguez" },
+  { id: "doc-1", name: "The Martian Colony", status: "Generating", version: "0.1", lastModified: "2023-10-25", author: "Alex" },
+  { id: "doc-2", name: "Recipes of the Future", status: "Draft", version: "1.0", lastModified: "2023-10-25", author: "Alex" },
+  { id: "doc-3", name: "Bedtime Stories", status: "Published", version: "1.0", lastModified: "2023-10-24", author: "Alex" },
+  { id: "doc-4", name: "The Ethics of AI", status: "Draft", version: "0.5", lastModified: "2023-10-20", author: "Alex" },
 ];
 
 const statusVariant: { [key in Document['status']]: "default" | "secondary" | "outline" | "destructive" } = {
-  'Approved': 'default',
-  'In Review': 'secondary',
+  'Published': 'default',
+  'Generating': 'secondary',
   'Draft': 'outline',
   'Archived': 'destructive',
+  'Approved': 'default', // Added missing statuses
+  'In Review': 'secondary',
 }
 
 export default function DocumentsPage() {
   return (
-    <div className="flex flex-col gap-6">
+    <div className="flex flex-col gap-6 p-4 md:p-6">
       <div className="flex items-center">
-        <h1 className="text-2xl font-semibold md:text-3xl">Documents</h1>
+        <h1 className="text-2xl font-semibold md:text-3xl">All Projects</h1>
         <Button asChild size="sm" className="ml-auto gap-1">
           <Link href="/documents/new">
             <PlusCircle className="h-4 w-4" />
-            New Document
+            New Book
           </Link>
         </Button>
       </div>
 
       <Card>
         <CardHeader>
-          <CardTitle>Your Standards Books</CardTitle>
-          <CardDescription>Manage, edit, and track the status of all your documents.</CardDescription>
+          <CardTitle>Your Books</CardTitle>
+          <CardDescription>Manage, edit, and track the status of all your books.</CardDescription>
         </CardHeader>
         <CardContent>
           <Table>

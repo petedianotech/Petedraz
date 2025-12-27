@@ -1,58 +1,48 @@
-import { AppLogo } from "@/components/app-logo";
-import { SidebarNav } from "@/components/sidebar-nav";
-import { UserNav } from "@/components/user-nav";
-import { Sheet, SheetContent, SheetTrigger } from "@/components/ui/sheet";
-import { Button } from "@/components/ui/button";
-import { PanelLeft } from "lucide-react";
-import { Separator } from "@/components/ui/separator";
+import Link from 'next/link';
+import { Home, Compass, Users, Settings, Plus, BookPlus } from 'lucide-react';
+import { cn } from '@/lib/utils';
+import { Button } from '@/components/ui/button';
 
 export default function MainLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const navItems = [
+    { href: '/dashboard', icon: Home, label: 'Home' },
+    { href: '#', icon: Compass, label: 'Templates' },
+    { href: '#', icon: Users, label: 'Community' },
+    { href: '#', icon: Settings, label: 'Settings' },
+  ];
+
   return (
-    <div className="grid min-h-screen w-full md:grid-cols-[220px_1fr] lg:grid-cols-[280px_1fr]">
-      <div className="hidden border-r bg-card md:block">
-        <div className="flex h-full max-h-screen flex-col gap-2">
-          <div className="flex h-14 items-center border-b px-4 lg:h-[60px] lg:px-6">
-            <AppLogo />
-          </div>
-          <div className="flex-1">
-            <SidebarNav />
-          </div>
-        </div>
-      </div>
-      <div className="flex flex-col">
-        <header className="flex h-14 items-center gap-4 border-b bg-card px-4 lg:h-[60px] lg:px-6">
-          <Sheet>
-            <SheetTrigger asChild>
-              <Button
-                variant="outline"
-                size="icon"
-                className="shrink-0 md:hidden"
+    <div className="flex flex-col min-h-screen bg-background">
+      <main className="flex-1 pb-24">{children}</main>
+      
+      <Link href="/documents/new" className="fixed bottom-20 right-6 z-10">
+        <Button size="lg" className="rounded-full h-16 w-36 text-lg shadow-lg">
+          <BookPlus className="mr-2 h-6 w-6" />
+          New Book
+        </Button>
+      </Link>
+
+      <nav className="fixed bottom-0 left-0 right-0 bg-card border-t border-border z-10">
+        <div className="flex justify-around h-16 items-center">
+          {navItems.map((item) => (
+            <Link key={item.href} href={item.href} passHref>
+              <div
+                className={cn(
+                  'flex flex-col items-center gap-1 text-muted-foreground transition-colors hover:text-primary',
+                  item.label === 'Home' ? 'text-primary' : '' // Assuming home is active
+                )}
               >
-                <PanelLeft className="h-5 w-5" />
-                <span className="sr-only">Toggle navigation menu</span>
-              </Button>
-            </SheetTrigger>
-            <SheetContent side="left" className="flex flex-col">
-              <div className="p-4">
-                <AppLogo />
+                <item.icon className="h-6 w-6" />
+                <span className="text-xs font-medium">{item.label}</span>
               </div>
-              <Separator />
-              <SidebarNav />
-            </SheetContent>
-          </Sheet>
-          <div className="w-full flex-1">
-            {/* Can add search or other header items here */}
-          </div>
-          <UserNav />
-        </header>
-        <main className="flex flex-1 flex-col gap-4 p-4 lg:gap-6 lg:p-6 bg-background">
-          {children}
-        </main>
-      </div>
+            </Link>
+          ))}
+        </div>
+      </nav>
     </div>
   );
 }

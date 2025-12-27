@@ -5,13 +5,14 @@ import {
   FileUp,
   Loader2,
   Sparkles,
-  ChevronRight,
   ShieldCheck,
   FileDown,
   BookOpen,
   ClipboardList,
   Eye,
+  ArrowLeft,
 } from 'lucide-react';
+import Link from 'next/link';
 
 import { Button } from '@/components/ui/button';
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from '@/components/ui/card';
@@ -120,18 +121,23 @@ export function DocumentEditor({ documentId }: { documentId: string }) {
   };
 
   return (
-    <>
-      <div className="flex items-center gap-4">
+    <div className="p-4 md:p-6">
+      <div className="flex items-center gap-4 mb-6">
+        <Button asChild variant="ghost" size="icon">
+          <Link href="/dashboard">
+            <ArrowLeft />
+          </Link>
+        </Button>
         <h1 className="flex-1 shrink-0 whitespace-nowrap text-xl font-semibold tracking-tight sm:grow-0">
-          {documentId === "new" ? "New Document" : "Editing Document"}
+          {documentId === "new" ? "New Book" : "Editing Book"}
         </h1>
-        <div className="hidden items-center gap-2 md:ml-auto md:flex">
+        <div className="items-center gap-2 ml-auto flex">
           <Button variant="outline" size="sm">
             Save Draft
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
-              <Button size="sm">
+              <Button size="sm" variant="secondary">
                 Export <FileDown className="ml-2 h-4 w-4" />
               </Button>
             </DropdownMenuTrigger>
@@ -145,7 +151,7 @@ export function DocumentEditor({ documentId }: { documentId: string }) {
       </div>
 
       <Tabs defaultValue="outline" className="flex-grow">
-        <TabsList className="grid w-full grid-cols-4">
+        <TabsList className="grid w-full grid-cols-4 bg-card">
           <TabsTrigger value="outline"><BookOpen className="w-4 h-4 mr-2" />Outline</TabsTrigger>
           <TabsTrigger value="draft"><ClipboardList className="w-4 h-4 mr-2" />Draft</TabsTrigger>
           <TabsTrigger value="review"><Eye className="w-4 h-4 mr-2" />Review</TabsTrigger>
@@ -153,15 +159,15 @@ export function DocumentEditor({ documentId }: { documentId: string }) {
         </TabsList>
 
         <TabsContent value="outline" className="mt-6">
-          <Card>
+          <Card className="bg-card">
             <CardHeader>
               <CardTitle>Generate Outline</CardTitle>
-              <CardDescription>Start by providing a topic for your standards book, and let our AI generate a comprehensive outline.</CardDescription>
+              <CardDescription>Start by providing a topic for your book, and let our AI generate a comprehensive outline.</CardDescription>
             </CardHeader>
             <CardContent className="space-y-6">
               <div className="space-y-2">
                 <Label htmlFor="topic">Topic</Label>
-                <Input id="topic" placeholder="e.g., 'Corporate Branding Guidelines for Tech Companies'" value={topic} onChange={(e) => setTopic(e.target.value)} />
+                <Input id="topic" placeholder="e.g., 'A sci-fi epic on a distant planet'" value={topic} onChange={(e) => setTopic(e.target.value)} />
               </div>
               <Button onClick={handleGenerateOutline} disabled={isOutlineLoading}>
                 {isOutlineLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <Sparkles className="mr-2 h-4 w-4" />}
@@ -178,7 +184,7 @@ export function DocumentEditor({ documentId }: { documentId: string }) {
         <TabsContent value="draft" className="mt-6">
           <div className="grid gap-6 lg:grid-cols-3">
             <div className="lg:col-span-2 space-y-6">
-              <Card>
+              <Card className="bg-card">
                 <CardHeader>
                   <CardTitle>Draft Content</CardTitle>
                   <CardDescription>Use the generated outline and optional research documents to draft the content.</CardDescription>
@@ -193,7 +199,7 @@ export function DocumentEditor({ documentId }: { documentId: string }) {
               </Card>
             </div>
             <div className="lg:col-span-1 space-y-6">
-              <Card>
+              <Card className="bg-card">
                 <CardHeader>
                   <CardTitle>Research Tool</CardTitle>
                   <CardDescription>Upload research documents (PDF, TXT, DOCX) to provide context for the AI.</CardDescription>
@@ -210,7 +216,7 @@ export function DocumentEditor({ documentId }: { documentId: string }) {
                   )}
                 </CardContent>
               </Card>
-              <Card>
+              <Card className="bg-card">
                 <CardHeader>
                   <CardTitle>Outline</CardTitle>
                   <CardDescription>Your generated outline for reference.</CardDescription>
@@ -224,7 +230,7 @@ export function DocumentEditor({ documentId }: { documentId: string }) {
         </TabsContent>
         
         <TabsContent value="review" className="mt-6">
-          <Card>
+          <Card className="bg-card">
             <CardHeader>
               <CardTitle>Review & Collaborate</CardTitle>
               <CardDescription>Share your document and gather feedback. (Feature coming soon)</CardDescription>
@@ -239,7 +245,7 @@ export function DocumentEditor({ documentId }: { documentId: string }) {
         </TabsContent>
         
         <TabsContent value="compliance" className="mt-6">
-          <Card>
+          <Card className="bg-card">
             <CardHeader>
               <CardTitle>AI Compliance Check</CardTitle>
               <CardDescription>Check your drafted content against relevant standards and regulations.</CardDescription>
@@ -247,7 +253,7 @@ export function DocumentEditor({ documentId }: { documentId: string }) {
             <CardContent className="space-y-6">
               <div className="space-y-2">
                 <Label htmlFor="standards">Standards & Regulations</Label>
-                <Textarea id="standards" placeholder="Paste the standards you want to check against (e.g., ISO 9001, GDPR compliance points)..." value={complianceStandards} onChange={(e) => setComplianceStandards(e.target.value)} rows={8} />
+                <Textarea id="standards" placeholder="Paste the standards you want to check against (e.g., style guides, publisher requirements)..." value={complianceStandards} onChange={(e) => setComplianceStandards(e.target.value)} rows={8} />
               </div>
               <Button onClick={handleComplianceCheck} disabled={isComplianceLoading}>
                 {isComplianceLoading ? <Loader2 className="mr-2 h-4 w-4 animate-spin" /> : <ShieldCheck className="mr-2 h-4 w-4" />}
@@ -274,6 +280,6 @@ export function DocumentEditor({ documentId }: { documentId: string }) {
           </Card>
         </TabsContent>
       </Tabs>
-    </>
+    </div>
   );
 }
