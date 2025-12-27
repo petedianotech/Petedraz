@@ -30,7 +30,7 @@ export interface BadgeProps
     }
 
 function Badge({ className, variant, asChild, ...props }: BadgeProps) {
-  const Comp = asChild ? "span" : "div"
+  const Comp = asChild ? 'span' : 'div';
   return (
     <Comp className={cn(badgeVariants({ variant }), className)} {...props} />
   )

@@ -1,5 +1,5 @@
 import Link from 'next/link';
-import { Home, Compass, Users, Settings, Plus, BookPlus } from 'lucide-react';
+import { Home, Compass, Users, Settings, BookPlus } from 'lucide-react';
 import { cn } from '@/lib/utils';
 import { Button } from '@/components/ui/button';
 
@@ -12,7 +12,7 @@ export default function MainLayout({
     { href: '/dashboard', icon: Home, label: 'Home' },
     { href: '#', icon: Compass, label: 'Templates' },
     { href: '#', icon: Users, label: 'Community' },
-    { href: '#', icon: Settings, label: 'Settings' },
+    { href: '/settings', icon: Settings, label: 'Settings' },
   ];
 
   return (
@@ -33,7 +33,9 @@ export default function MainLayout({
               <div
                 className={cn(
                   'flex flex-col items-center gap-1 text-muted-foreground transition-colors hover:text-primary',
-                  item.label === 'Home' ? 'text-primary' : '' // Assuming home is active
+                  // This is a placeholder for active link styling.
+                  // You might want to use usePathname() hook from next/navigation for real active state.
+                  item.href === '/dashboard' ? 'text-primary' : '' 
                 )}
               >
                 <item.icon className="h-6 w-6" />
