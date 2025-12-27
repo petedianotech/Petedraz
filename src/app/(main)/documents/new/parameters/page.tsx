@@ -140,7 +140,7 @@ const StoryParametersPage = () => {
                          <Select defaultValue='hero'>
                             <SelectTrigger className="w-full bg-background h-12 mt-1">
                                 <SelectValue placeholder="Select archetype" />
-                            </Trigger>
+                            </SelectTrigger>
                             <SelectContent>
                                 <SelectItem value="hero">The Hero</SelectItem>
                                 <SelectItem value="mentor">The Mentor</SelectItem>
