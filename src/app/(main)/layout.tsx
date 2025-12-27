@@ -29,7 +29,7 @@ export default function MainLayout({
       <nav className="fixed bottom-0 left-0 right-0 bg-card border-t border-border z-10">
         <div className="flex justify-around h-16 items-center">
           {navItems.map((item) => (
-            <Link key={item.href} href={item.href} passHref>
+            <Link key={item.label} href={item.href} passHref>
               <div
                 className={cn(
                   'flex flex-col items-center gap-1 text-muted-foreground transition-colors hover:text-primary',
