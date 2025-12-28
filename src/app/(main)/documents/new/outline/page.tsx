@@ -2,7 +2,7 @@
 
 import { useState, useEffect } from 'react';
 import { useRouter } from 'next/navigation';
-import { ArrowLeft, Wand, Sparkles, BookOpen, FileUp } from 'lucide-react';
+import { ArrowLeft, Wand, Sparkles, BookOpen, FileUp, ArrowRight } from 'lucide-react';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -75,9 +75,11 @@ const OutlinePage = () => {
     }
   };
 
-  const handleCreateFullBook = () => {
-    const fullBookContent = draftedContent.join('\n\n');
+  const handleFinalize = () => {
+    const fullBookContent = draftedContent.join('\n\n<hr/>\n\n');
     localStorage.setItem('bookDraft', fullBookContent);
+    // In a real app, you'd save this to a DB and get an ID
+    // For now, we'll use a special 'draft' ID to view the content
     router.push('/documents/draft'); 
   };
   
@@ -163,12 +165,14 @@ const OutlinePage = () => {
         </Card>
       </main>
       
-      <footer className="p-4 border-t border-border">
-        <Button onClick={handleCreateFullBook} size="lg" className="w-full h-14 text-lg" disabled={!allChaptersDrafted}>
-            <Wand className="mr-2 h-5 w-5" />
-            Create Full Book
-        </Button>
-      </footer>
+      {allChaptersDrafted && (
+         <footer className="p-4 border-t border-border">
+            <Button onClick={handleFinalize} size="lg" className="w-full h-14 text-lg">
+                Finalize & Export
+                <ArrowRight className="ml-2 h-5 w-5" />
+            </Button>
+         </footer>
+      )}
     </div>
   );
 };

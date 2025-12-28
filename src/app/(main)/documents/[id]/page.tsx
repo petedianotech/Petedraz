@@ -15,10 +15,10 @@ export default function DocumentPage({ params }: { params: { id: string } }) {
       const content = localStorage.getItem('bookDraft');
       const topic = localStorage.getItem('bookTopic');
       return (
-         <div className="p-6">
-           <h1 className="text-2xl font-bold mb-4">{topic || 'Generated Content'}</h1>
-           <div className="prose prose-invert max-w-none" dangerouslySetInnerHTML={{ __html: content?.replace(/\n/g, '<br />') || "" }} />
-         </div>
+        <DocumentEditor documentId={params.id}>
+           <h1 className="text-3xl font-bold mb-6 text-center">{topic || 'Generated Content'}</h1>
+           <div className="prose prose-invert max-w-none prose-hr:border-border/50" dangerouslySetInnerHTML={{ __html: content || "" }} />
+        </DocumentEditor>
        );
     };
     return <DraftViewer />;

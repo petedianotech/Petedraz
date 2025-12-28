@@ -27,12 +27,30 @@ import { Badge } from '../ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
 import { useRouter } from 'next/navigation';
 
-export function DocumentEditor({ documentId }: { documentId: string }) {
+export function DocumentEditor({ documentId, children }: { documentId: string, children?: React.ReactNode }) {
   const router = useRouter();
 
   const handleExport = () => {
     router.push(`/documents/${documentId}/export`);
   };
+
+  const defaultContent = (
+    <div className="prose prose-invert max-w-none text-foreground/90 space-y-4 text-lg leading-relaxed">
+      <p>
+        The ancient trees loomed overhead, their
+        twisted branches creating a canopy that
+        blocked out the pale moonlight. Sarah
+        adjusted her grip on the flashlight, the
+        beam cutting a weak path through the
+        encroaching darkness.
+      </p>
+      <p>
+        She hesitated at the iron gates, the rust
+        clinging to her gloves like dried blood. It
+        was quieter than she remembered, a...
+      </p>
+    </div>
+  );
 
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
@@ -62,22 +80,8 @@ export function DocumentEditor({ documentId }: { documentId: string }) {
           <Clock className="h-4 w-4" />
           <span>Last edited 2 mins ago</span>
         </div>
-
-        <div className="prose prose-invert max-w-none text-foreground/90 space-y-4 text-lg leading-relaxed">
-          <p>
-            The ancient trees loomed overhead, their
-            twisted branches creating a canopy that
-            blocked out the pale moonlight. Sarah
-            adjusted her grip on the flashlight, the
-            beam cutting a weak path through the
-            encroaching darkness.
-          </p>
-          <p>
-            She hesitated at the iron gates, the rust
-            clinging to her gloves like dried blood. It
-            was quieter than she remembered, a...
-          </p>
-        </div>
+        
+        {children || defaultContent}
       </main>
 
       <Sheet open={documentId !== 'draft'} onOpenChange={() => {}}>
