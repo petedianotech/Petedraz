@@ -5,18 +5,19 @@ import Image from 'next/image';
 import Link from 'next/link';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
+import { useRouter } from 'next/navigation';
 
-const ExportPage = () => {
+const ExportPage = ({ params }: { params: { id: string } }) => {
+  const router = useRouter();
+
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground p-4 md:p-6">
       <header className="flex items-center justify-between mb-8">
-        <Link href="/documents/doc-1" passHref>
-          <Button variant="ghost" size="icon">
-            <ArrowLeft className="h-6 w-6" />
-          </Button>
-        </Link>
+        <Button variant="ghost" size="icon" onClick={() => router.back()}>
+          <ArrowLeft className="h-6 w-6" />
+        </Button>
         <h1 className="text-xl font-bold">Export & Publish</h1>
-        <Button variant="ghost" size="icon">
+        <Button variant="ghost" size="icon" disabled>
           <Upload className="h-6 w-6" />
         </Button>
       </header>

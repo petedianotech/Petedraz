@@ -11,7 +11,8 @@ import {
   Minus,
   Plus,
   Edit,
-  Sparkles
+  Sparkles,
+  Upload
 } from 'lucide-react';
 import Link from 'next/link';
 
@@ -24,8 +25,15 @@ import {
 } from '@/components/ui/sheet';
 import { Badge } from '../ui/badge';
 import { Card, CardContent, CardHeader, CardTitle } from '../ui/card';
+import { useRouter } from 'next/navigation';
 
 export function DocumentEditor({ documentId }: { documentId: string }) {
+  const router = useRouter();
+
+  const handleExport = () => {
+    router.push(`/documents/${documentId}/export`);
+  };
+
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
       <header className="flex items-center justify-between p-4 border-b border-border sticky top-0 bg-background z-10">
@@ -38,9 +46,15 @@ export function DocumentEditor({ documentId }: { documentId: string }) {
           <p className="text-xs text-primary font-bold">CHAPTER 4</p>
           <h1 className="text-xl font-bold">The Revelation</h1>
         </div>
-        <Button variant="ghost" size="icon" className="bg-primary/20 text-primary rounded-full w-10 h-10">
-          <Wand className="h-5 w-5" />
-        </Button>
+        {documentId === 'draft' ? (
+           <Button onClick={handleExport} variant="ghost" size="icon" className="bg-primary/20 text-primary rounded-full w-10 h-10">
+              <Upload className="h-5 w-5" />
+           </Button>
+        ) : (
+          <Button variant="ghost" size="icon" className="bg-primary/20 text-primary rounded-full w-10 h-10">
+            <Wand className="h-5 w-5" />
+          </Button>
+        )}
       </header>
 
       <main className="flex-1 overflow-y-auto p-6 space-y-4">
@@ -66,7 +80,7 @@ export function DocumentEditor({ documentId }: { documentId: string }) {
         </div>
       </main>
 
-      <Sheet open={true} onOpenChange={() => {}}>
+      <Sheet open={documentId !== 'draft'} onOpenChange={() => {}}>
         <SheetContent side="bottom" className="rounded-t-2xl bg-card border-none max-h-[60vh] p-0">
           <div className="w-16 h-1.5 rounded-full bg-muted-foreground/30 mx-auto my-3" />
           <div className="p-4 space-y-4">
