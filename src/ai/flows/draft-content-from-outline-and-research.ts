@@ -36,11 +36,11 @@ const prompt = ai.definePrompt({
   name: 'draftContentPrompt',
   input: {schema: DraftContentInputSchema},
   output: {schema: DraftContentOutputSchema},
-  prompt: `You are an expert content drafter specializing in standards books.
+  prompt: `You are an expert content drafter specializing in creating professional, high-quality books. Your content must be original, engaging, and free of repetition.
 
-You will use the provided outline and research documents to draft content for the standards book.
+You will use the provided outline and research documents to draft content for a single chapter. The output should be well-formatted using markdown, with appropriate text sizes and structure for a professional book.
 
-Outline: {{{outline}}}
+Outline for this chapter: {{{outline}}}
 
 {{#if researchDocuments}}
 Research Documents:
@@ -52,7 +52,7 @@ Document {{@index}}:
 No research documents provided.
 {{/if}}
 
-Draft the content, integrating relevant information from the research documents where appropriate to make sure the content is well-informed and comprehensive.
+Draft the content for this chapter, making sure it is well-informed, comprehensive, and aligns with a professional book format. Ensure the content is original and avoids any repetitive phrasing.
 `,
 });
 

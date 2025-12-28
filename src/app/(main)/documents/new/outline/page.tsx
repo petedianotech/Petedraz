@@ -83,7 +83,7 @@ const OutlinePage = () => {
     router.push('/documents/draft'); 
   };
   
-  const allChaptersDrafted = draftedContent.every(content => content.length > 0) && chapters.length > 0;
+  const hasChapters = chapters.length > 0;
 
   return (
     <div className="flex flex-col min-h-screen bg-background text-foreground">
@@ -165,10 +165,10 @@ const OutlinePage = () => {
         </Card>
       </main>
       
-      {allChaptersDrafted && (
+      {hasChapters && (
          <footer className="p-4 border-t border-border">
             <Button onClick={handleFinalize} size="lg" className="w-full h-14 text-lg">
-                Finalize & Export
+                Finalize & View Draft
                 <ArrowRight className="ml-2 h-5 w-5" />
             </Button>
          </footer>
